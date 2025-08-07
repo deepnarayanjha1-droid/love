@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Puzzle</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d63384;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1.2em;
+      border: 2px solid #d63384;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #d63384;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 2em;
+      color: #ff1493;
+      display: none;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💘 Solve the Love Puzzle 💘</h1>
+  <p>Guess the secret word to unlock the message!</p>
+  <input type="text" id="guess" placeholder="Enter your guess">
+  <button onclick="checkAnswer()">Submit</button>
+  <div id="result">❤️ I LOVE YOU ❤️</div>
+
+  <script>
+    const secretWord = "babu"; // You can change this to any word you like
+
+    function checkAnswer() {
+      const guess = document.getElementById("guess").value.toLowerCase();
+      if (guess === secretWord) {
+        document.getElementById("result").style.display = "block";
+      } else {
+        alert("Oops! Try again, my love 🌸");
+      }
+    }
+  </script>
+</body>
+</html>
